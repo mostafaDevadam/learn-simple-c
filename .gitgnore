@@ -1,3 +1,6 @@
 *
+!calc.h
+!calc.c
 !main.c
 !Makefile
+

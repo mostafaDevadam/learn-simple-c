@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <string.h>
-
+#include "calc.h"
 
 
 struct Person {
@@ -105,8 +105,10 @@ int main() {
    //basic_structs();
    //basic_typedef();
    //basic_typedef_structs();
-   basic_enums();
-   basic_typedef_enums();
+   //basic_enums();
+   //basic_typedef_enums();
+   printf("calc add: 5 + 5 = %d\n", calc_add_one(5, 5));
+   printf("calc subtract: 8 - 3 = %d\n", calc_subtract_one(8, 3));
 
 
 

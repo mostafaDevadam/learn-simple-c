@@ -2,21 +2,31 @@
 CC = gcc
 CFLAGS = -Wall -Wextra -g
 
+
 # Target executable name
 TARGET = main
 
-# Default target
+# Object files needed to build the executable
+OBJ = main.o calc.o
+
+# Default target to build the project
 all: $(TARGET)
 
-# Compile main.c directly into the main executable
-$(TARGET): main.c
-	$(CC) $(CFLAGS) main.c -o $(TARGET)
-	
-# NEW: Run target that builds the code FIRST, then executes it
+# Link object files together into the final executable
+$(TARGET): $(OBJ)
+	$(CC) $(CFLAGS) $(OBJ) -o $(TARGET)
+
+# Compile main.c (depends on cal.h because it includes it)
+main.o: main.c calc.h
+	$(CC) $(CFLAGS) -c main.c
+
+# Compile cal.c (depends on cal.h)
+calc.o: calc.c calc.h
+	$(CC) $(CFLAGS) -c calc.c
+
 run: $(TARGET)
 	./$(TARGET)
 
-
-# Clean build files
+# Clean up build files
 clean:
-	rm -f $(TARGET)
+	rm -f $(OBJ) $(TARGET)
