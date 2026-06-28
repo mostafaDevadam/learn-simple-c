@@ -22,6 +22,8 @@ void basic_enums();
 void basic_typedef_enums();
 //int subtract(int a, int b); 
 void test_user();
+void basic_shell();
+int test_cmd_username();
 
 void updateName(struct Person *p);
 
@@ -107,14 +109,204 @@ int main() {
    //basic_typedef_structs();
    //basic_enums();
    //basic_typedef_enums();
-   printf("calc add: 5 + 5 = %d\n", calc_add_one(5, 5));
-   printf("calc subtract: 8 - 3 = %d\n", calc_subtract_one(8, 3));
+   //printf("calc add: 5 + 5 = %d\n", calc_add_one(5, 5));
+   //printf("calc subtract: 8 - 3 = %d\n", calc_subtract_one(8, 3));
+   //basic_shell();
+   //
+   test_cmd_username();
+   
 
 
 
   newLine();
 
    return 0;
+}
+
+void basic_shell(){
+   // 'welcome' , main menu: info, config, quit
+   printf("Welcome\n\n\n");
+
+   //char lns[50] = "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"; 
+   char ts[20] = "\t \t \t";
+
+   printf("%s Main Menu\n", ts);
+   //printf("\t");
+  
+   printf("%s 1. Info\n %s 2. Config\n %s 3. Quit\n", ts, ts, ts);
+
+   newLine();
+
+   printf("%s choose from Main Menu\n", ts);
+
+   // use enum
+    enum Main {
+      info = 1,
+      config = 2,
+      quit = 3,
+    };
+
+    enum Main main_menu;
+
+    //int main_choice;
+    char choice[30] = "";
+
+   if (scanf("\t %29s", choice) != 1) {
+      printf("%s Please enter a valid number/cmd for main menu.\n", ts); 
+   }
+
+   //printf("%s", choice);
+
+   //main_menu = main_choice;
+   //main_menu = choice;
+
+
+   if(strcmp(choice, "info") == 0){
+         printf("info\n");
+         main_menu = info;
+   }else if(strcmp(choice, "config") == 0){
+       printf("config\n");
+         main_menu = 2;
+   }else if (strcmp(choice, "quit") == 0) {
+       printf("quit\n");
+         main_menu = 3;
+   }
+
+  switch (main_menu)
+    {
+      case 1:
+        printf("%s show info-menu\n", ts);
+      break;
+      case 2:
+        printf("%s show config-menu\n", ts);
+      break;
+      case 3:
+        printf("%s Quit\n", ts);
+      break;
+      
+      default:
+         printf("%s invalid\n", ts);
+   }
+
+   // info menu
+    printf("%s Info Menu\n", ts);
+   //printf("\t");
+  
+   printf("%s 1. Username\n %s 2. Password\n %s 3. Back\n", ts, ts, ts);
+
+   // enter username
+   newLine();
+
+    int info_choice;
+
+   if (scanf("\t %d", &info_choice) != 1) {
+      printf("%s Please enter a valid number/cmd for main menu.\n", ts); 
+   }
+
+   if(info_choice == 1) {
+      printf("%s enter username:\n", ts);
+        
+      char username[50] = "";
+
+      if (scanf("\t %29s", username) != 1) {
+         printf("%s Please enter a valid username\n", ts); 
+      }
+
+      printf("%s your username is %s \n", ts, username);
+
+   }else if (info_choice == 2) {
+       printf("%s enter password:\n", ts);
+        
+      char password[50] = "";
+
+      if (scanf("\t %29s", password) != 1) {
+         printf("%s Please enter a valid password.\n", ts); 
+      }
+
+      printf("%s your password is %s \n", ts, password);
+
+   } else {
+      printf("%s back\n", ts);
+   }
+
+
+   
+   
+
+ 
+  
+
+     
+
+     
+
+
+
+
+   
+
+   
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   newLine();
+
+}
+
+
+int test_cmd_username(){
+
+    // test inifity loop
+  char name[50];
+    char repeat_choice[10];
+
+    while (1) {
+        printf("Enter name: ");
+        if (fgets(name, sizeof(name), stdin) == NULL) break;
+
+        // Clean newline
+        name[strcspn(name, "\n")] = '\0';
+
+        if (strlen(name) == 0) continue;
+
+        printf("You entered: %s\n\n", name);
+
+        // --- SAFE CONFIRMATION LOOP ---
+        while (1) {
+            printf("would like repeate again: ");
+            if (fgets(repeat_choice, sizeof(repeat_choice), stdin) == NULL) break;
+
+            // Clean newline
+            repeat_choice[strcspn(repeat_choice, "\n")] = '\0';
+
+            // Exact match for 'q'
+            if (strcmp(repeat_choice, "q") == 0) {
+                printf("Exiting program.\n");
+               return 0; // Exits program entirely
+            }
+
+            // Exact match for empty Enter key
+            if (strlen(repeat_choice) == 0) {
+                break; // Breaks inner loop to ask name again
+            }
+
+            printf("Invalid input. Press Enter or 'q'.\n");
+        }
+    }
+
+    return 0;
+
 }
 
 void basic_typedef_enums() {
